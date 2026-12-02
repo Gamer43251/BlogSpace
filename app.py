@@ -62,9 +62,29 @@ def login():
     return render_template("login.html")
 
 
-@app.route('/')
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("You have successfully logged out.")
+    return redirect(url_for("home"))
+
+
+
+@app.route("/")
 def home():
-    return "<h1>Welcome to BlogSpace</h1?<p> Your Blogging Application is running!</p>"
+    if "user_id" in session:
+        return f"""
+            <h1>Welcome to BlogSpace, {session["username"]}!</h1>
+            <p>You are logged in.</p>
+            <a href="{url_for('logout')}">Log Out</a>
+        """
+
+    return """
+        <h1>Welcome to BlogSpace</h1>
+        <p>Your blogging application is running!</p>
+        <a href="/register">Register</a>
+        <a href="/login">Log In</a>
+    """
 
 if __name__ == '__main__':
     app.run(debug=True)
