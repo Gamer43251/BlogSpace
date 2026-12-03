@@ -5,16 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ post["Post_Title"] }} - BlogSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>{{ post["Post_Title"] }}</h1>
+    <header class="site-header dashboard-header">
+        <h1>BlogSpace</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
 
-    <div>
-        <p>{{ post["Post_Content"] }}</p>
-    </div>
+    <main class="post-editor-container">
+        <article class="post-view">
 
-    <p>
-        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
-    </p>
+            <div class="post-view-title">
+                <h2>{{ post["Post_Title"] }}</h2>
+            </div>
+
+            <div class="post-view-content">
+                <p>{{ post["Post_Content"] }}</p>
+            </div>
+
+        </article>
+
+        <div class="view-actions">
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </main>
 </body>
 </html>

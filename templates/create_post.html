@@ -5,26 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Post - BlogSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Create a Blog Post</h1>
+    <header class="site-header dashboard-header">
+        <h1>BlogSpace</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
 
-    <form method="POST">
-        <label for="title">Post Title:</label>
-        <br>
-        <input type="text" id="title" name="title" required maxlength="255">
+    <main class="post-editor-container">
+        <form method="POST" class="post-editor-form">
 
-        <br><br>
+            <div class="editor-title">
+                <label for="title">Post Title</label>
+                <input type="text" id="title" name="title"
+                       required maxlength="255">
+            </div>
 
-        <label for="body">Post Content:</label>
-        <br>
-        <textarea id="body" name="body" rows="10" cols="50" required></textarea>
+            <div class="editor-content">
+                <label for="body">Post Content</label>
+                <textarea id="body" name="body"
+                          rows="15" required></textarea>
+            </div>
 
-        <br><br>
+            <div class="editor-actions">
+                <button type="submit" class="new-post-button">
+                    Publish Post
+                </button>
 
-        <button type="submit">Publish Post</button>
-    </form>
+                <a href="{{ url_for('dashboard') }}">Cancel</a>
+            </div>
 
-    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+        </form>
+    </main>
 </body>
 </html>

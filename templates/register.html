@@ -5,30 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - BlogSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Create a BlogSpace Account</h1>
+    <header class="site-header">
+        <h1>BlogSpace</h1>
+    </header>
 
-    {% with messages = get_flashed_messages() %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="auth-container">
+        <section class="auth-card">
+            <h2>Create Account</h2>
 
-    <form method="POST">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="flash-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
 
-        <br><br>
+            <form method="POST" class="auth-form">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
 
-        <br><br>
+                <button type="submit">Signup</button>
+            </form>
 
-        <button type="submit">Register</button>
-    </form>
-
-    <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+            <a class="auth-link" href="{{ url_for('login') }}">Login</a>
+        </section>
+    </main>
 </body>
 </html>

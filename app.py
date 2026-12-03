@@ -66,25 +66,16 @@ def login():
 def logout():
     session.clear()
     flash("You have successfully logged out.")
-    return redirect(url_for("home"))
+    return redirect(url_for("login"))
 
 
 
 @app.route("/")
 def home():
     if "user_id" in session:
-        return f"""
-            <h1>Welcome to BlogSpace, {session["username"]}!</h1>
-            <p>You are logged in.</p>
-            <a href="{url_for('logout')}">Log Out</a>
-        """
+        return redirect(url_for("dashboard"))
 
-    return """
-        <h1>Welcome to BlogSpace</h1>
-        <p>Your blogging application is running!</p>
-        <a href="/register">Register</a>
-        <a href="/login">Log In</a>
-    """
+    return redirect(url_for("login"))
 
 
 @app.route("/dashboard")
