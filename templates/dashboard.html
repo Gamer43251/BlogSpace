@@ -21,7 +21,7 @@
                     type="text"
                     name="search"
                     placeholder="Search your posts..."
-                    value="{{ search_query | safe }}"
+                    value="{{ search_query}}"
                 >
                 <button type="submit">Search</button>
                 <a href="{{ url_for('dashboard') }}">Clear</a>
@@ -47,7 +47,7 @@
                             </a>
                         </h2>
 
-                        <p>{{ post["Post_Content"] | safe }}</p>
+                        <p>{{ post["Post_Content"]}}</p>
 
                         <div class="post-actions">
                             <a class="edit-button"
@@ -56,8 +56,8 @@
                             </a>
 
                             <form method="POST"
-                                  action="{{ url_for('delete_post', post_id=post['Post_ID']) }}"
-                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                action="{{ url_for('delete_post', post_id=post['Post_ID']) }}"
+                                class="delete-form">
                                 <button class="delete-button" type="submit">Delete</button>
                             </form>
                         </div>
@@ -70,15 +70,6 @@
 
     </main>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const searchTerm = params.get("search");
-    
-        if (searchTerm) {
-            document.getElementById("search-message").innerHTML =
-                "You searched for: " + searchTerm;
-        }
-    </script>
-
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
 </body>
 </html>
