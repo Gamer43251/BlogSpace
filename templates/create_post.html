@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post - BlogSpace</title>
+</head>
+<body>
+    <h1>Create a Blog Post</h1>
+
+    <form method="POST">
+        <label for="title">Post Title:</label>
+        <br>
+        <input type="text" id="title" name="title" required maxlength="255">
+
+        <br><br>
+
+        <label for="body">Post Content:</label>
+        <br>
+        <textarea id="body" name="body" rows="10" cols="50" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Publish Post</button>
+    </form>
+
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+</body>
+</html>

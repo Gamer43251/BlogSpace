@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post["Post_Title"] }} - BlogSpace</title>
+</head>
+<body>
+    <h1>{{ post["Post_Title"] }}</h1>
+
+    <div>
+        <p>{{ post["Post_Content"] }}</p>
+    </div>
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </p>
+</body>
+</html>
