@@ -18,7 +18,7 @@ def register():
         try:
             connection.execute(
                 "INSERT INTO Users (Username, Password_Hash) VALUES (?, ?)",
-                (username, generate_password_hash(password))
+                (username, password)
             )
             connection.commit()
             flash("Account created successfully! You can now log in.")
@@ -47,7 +47,7 @@ def login():
                 (username,)
             ).fetchone()
 
-            if user and check_password_hash(user["Password_Hash"], password):
+            if user and user["Password_Hash"] == password:
                 session["user_id"] = user["User_ID"]
                 session["username"] = user["Username"]
 
@@ -90,19 +90,15 @@ def dashboard():
 
     try:
         if search_query:
-            posts = connection.execute(
-                """
+            sql_query = f"""
                 SELECT * FROM Posts
-                WHERE User_ID = ?
-                AND (Post_Title LIKE ? OR Post_Content LIKE ?)
+                WHERE User_ID = {session["user_id"]}
+                AND (Post_Title || ' ' || Post_Content)
+                LIKE '%{search_query}%'
                 ORDER BY Post_ID DESC
-                """,
-                (
-                    session["user_id"],
-                    f"%{search_query}%",
-                    f"%{search_query}%"
-                )
-            ).fetchall()
+            """
+
+            posts = connection.execute(sql_query).fetchall()
         else:
             posts = connection.execute(
                 """

@@ -21,7 +21,7 @@
                     type="text"
                     name="search"
                     placeholder="Search your posts..."
-                    value="{{ search_query }}"
+                    value="{{ search_query | safe }}"
                 >
                 <button type="submit">Search</button>
                 <a href="{{ url_for('dashboard') }}">Clear</a>
@@ -29,6 +29,7 @@
 
             <a class="new-post-button" href="{{ url_for('create_post') }}">New Post</a>
         </div>
+        <p id="search-message"></p>
 
         {% with messages = get_flashed_messages() %}
             {% for message in messages %}
@@ -46,7 +47,7 @@
                             </a>
                         </h2>
 
-                        <p>{{ post["Post_Content"] }}</p>
+                        <p>{{ post["Post_Content"] | safe }}</p>
 
                         <div class="post-actions">
                             <a class="edit-button"
@@ -68,5 +69,16 @@
         {% endif %}
 
     </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const searchTerm = params.get("search");
+    
+        if (searchTerm) {
+            document.getElementById("search-message").innerHTML =
+                "You searched for: " + searchTerm;
+        }
+    </script>
+
 </body>
 </html>
